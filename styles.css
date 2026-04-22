@@ -1,0 +1,162 @@
+:root {
+  --bg-dark: #0b1026;
+  --bg-mid: #1a1f4d;
+  --neon-blue: #00d9ff;
+  --neon-pink: #ff38b9;
+  --neon-yellow: #ffe14d;
+  --text-main: #f5f8ff;
+  --card: rgba(255, 255, 255, 0.08);
+  --card-border: rgba(255, 255, 255, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Baloo 2", system-ui, sans-serif;
+  color: var(--text-main);
+  background: radial-gradient(circle at top, #28337d 0%, var(--bg-dark) 45%, #070915 100%);
+  overflow-x: hidden;
+  position: relative;
+}
+
+.bg-glow {
+  position: fixed;
+  inset: -20vmax;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(0, 217, 255, 0.32), transparent 30%),
+    radial-gradient(circle at 80% 25%, rgba(255, 56, 185, 0.25), transparent 30%),
+    radial-gradient(circle at 50% 80%, rgba(255, 225, 77, 0.22), transparent 35%);
+  filter: blur(20px);
+  z-index: -2;
+}
+
+.particles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(15px);
+  }
+  to {
+    transform: translateY(-80vh);
+  }
+}
+
+.hero {
+  text-align: center;
+  padding: 4.5rem 1rem 2rem;
+}
+
+.tag {
+  display: inline-block;
+  letter-spacing: 1px;
+  font-weight: 700;
+  color: var(--neon-yellow);
+  text-shadow: 0 0 14px rgba(255, 225, 77, 0.75);
+}
+
+h1 {
+  font-family: "Bangers", system-ui, sans-serif;
+  font-size: clamp(2.5rem, 9vw, 6rem);
+  letter-spacing: 3px;
+  color: #fff;
+  text-shadow:
+    0 0 12px rgba(0, 217, 255, 0.8),
+    0 0 24px rgba(255, 56, 185, 0.7),
+    0 0 36px rgba(255, 225, 77, 0.7);
+}
+
+.subtitle {
+  margin-top: 0.6rem;
+  font-size: clamp(1rem, 2.8vw, 1.4rem);
+  opacity: 0.95;
+}
+
+.music-btn {
+  margin-top: 1.2rem;
+  border: none;
+  border-radius: 999px;
+  padding: 0.75rem 1.4rem;
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  color: #021019;
+  background: linear-gradient(90deg, var(--neon-yellow), var(--neon-blue), #77ff99);
+  box-shadow: 0 8px 24px rgba(0, 217, 255, 0.4);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.music-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 14px 30px rgba(255, 225, 77, 0.55);
+}
+
+.grid {
+  width: min(1100px, 92%);
+  margin: 1.2rem auto 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  backdrop-filter: blur(6px);
+  padding: 1rem 1rem 1.2rem;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px) scale(1.01);
+  border-color: rgba(0, 217, 255, 0.7);
+}
+
+.card h2 {
+  color: var(--neon-blue);
+  margin-bottom: 0.6rem;
+  font-size: 1.35rem;
+}
+
+.spotlight h2 {
+  color: var(--neon-pink);
+}
+
+.card ul {
+  padding-left: 1.2rem;
+}
+
+.card li {
+  margin: 0.3rem 0;
+}
+
+.quote blockquote {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--neon-yellow);
+  text-shadow: 0 0 10px rgba(255, 225, 77, 0.5);
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  opacity: 0.85;
+  font-weight: 600;
+}
